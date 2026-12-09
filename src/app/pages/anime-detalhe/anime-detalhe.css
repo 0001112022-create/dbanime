@@ -1,0 +1,179 @@
+.detail-page {
+  color: #f4f4f8;
+  padding-bottom: 4rem;
+}
+
+.banner {
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+}
+
+.content {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.back-link {
+  display: inline-block;
+  color: #818cf8;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.hero {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.cover {
+  width: 220px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-meta h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+}
+
+.romaji {
+  color: #9ca3af;
+  margin: 0 0 1rem;
+}
+
+.badges,
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  background: #252538;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.badge.score {
+  color: #facc15;
+}
+
+.badge.studio {
+  background: #4f46e5;
+}
+
+.genres span {
+  border: 1px solid #3f3f5a;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: #c7d2fe;
+}
+
+.synopsis-label {
+  font-size: 1rem;
+  color: #a5b4fc;
+  margin: 1rem 0 0.4rem;
+}
+
+.synopsis {
+  line-height: 1.65;
+  color: #d1d5db;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.section {
+  margin-top: 3rem;
+}
+
+.section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+  border-left: 4px solid #4f46e5;
+  padding-left: 0.75rem;
+}
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.cast-card {
+  display: flex;
+  justify-content: space-between;
+  background: #181824;
+  border: 1px solid #2a2a3d;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+}
+
+.person.va {
+  text-align: right;
+}
+
+.person img {
+  width: 50px;
+  height: 68px;
+  object-fit: cover;
+}
+
+.person div {
+  display: flex;
+  flex-direction: column;
+}
+
+.person span {
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 1.2rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 5rem;
+  color: #9ca3af;
+}
+
+@media (max-width: 680px) {
+  .hero {
+    flex-direction: column;
+  }
+}

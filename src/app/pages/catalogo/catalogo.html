@@ -1,0 +1,60 @@
+<div class="catalogo-container">
+  <header class="toolbar">
+    <form class="search-box" (ngSubmit)="aplicarFiltros()">
+      <input
+        type="text"
+        placeholder="Pesquisar título do anime..."
+        [ngModel]="busca()"
+        (ngModelChange)="busca.set($event)"
+        name="busca"
+      />
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="filters">
+      <select
+        [ngModel]="generoSelecionado()"
+        (ngModelChange)="generoSelecionado.set($event); aplicarFiltros()"
+      >
+        @for (g of generos; track g.value) {
+          <option [value]="g.value">{{ g.label }}</option>
+        }
+      </select>
+
+      <select
+        [ngModel]="ordenacaoSelecionada()"
+        (ngModelChange)="ordenacaoSelecionada.set($event); aplicarFiltros()"
+      >
+        @for (opt of opcoesOrdenacao; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+        }
+      </select>
+    </div>
+  </header>
+
+  @if (carregando()) {
+    <div class="state-msg">Carregando banco de dados de animes...</div>
+  } @else if (erro()) {
+    <div class="state-msg error">{{ erro() }}</div>
+  } @else {
+    <section class="grid">
+      @for (anime of listaAnimes(); track anime.id) {
+        <app-anime-card [anime]="anime" />
+      } @empty {
+        <div class="state-msg">Nenhum anime encontrado com os filtros selecionados.</div>
+      }
+    </section>
+
+    @if (pageInfo(); as page) {
+      <footer class="pagination">
+        <button [disabled]="page.currentPage === 1" (click)="mudarPagina(-1)">
+          ← Anterior
+        </button>
+        <span>Página {{ page.currentPage }} de {{ page.lastPage }}</span>
+        <button [disabled]="!page.hasNextPage" (click)="mudarPagina(1)">
+          Próxima →
+        </button>
+      </footer>
+    }
+  }
+</div>

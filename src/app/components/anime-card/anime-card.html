@@ -1,0 +1,26 @@
+<a [routerLink]="['/anime', anime().id]" class="card">
+  <div class="poster">
+    <img
+      [src]="anime().coverImage.large"
+      [alt]="anime().title.english || anime().title.romaji"
+      loading="lazy"
+    />
+    @if (anime().averageScore) {
+      <span class="score">★ {{ anime().averageScore }}%</span>
+    }
+    <span class="format">{{ anime().formatPt }}</span>
+  </div>
+
+  <div class="info">
+    <h3>{{ anime().title.english || anime().title.romaji }}</h3>
+    <p class="meta">
+      {{ anime().seasonYear || 'Em breve' }} •
+      {{ anime().episodes ? anime().episodes + ' eps' : 'Em exibição' }}
+    </p>
+    <div class="genres">
+      @for (genero of anime().genresPt.slice(0, 2); track genero) {
+        <span>{{ genero }}</span>
+      }
+    </div>
+  </div>
+</a>
